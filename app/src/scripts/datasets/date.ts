@@ -14,22 +14,17 @@ export function createDateDatasets({
 
   type ResourceDatasets = Record<Exclude<Key, "ohlc">, ResourceData>;
 
-  for (const _key in groupedKeysToURLPath) {
-    const key = _key as Key;
+  const datasets = groupedKeysToURLPath as any as ResourceDatasets;
 
-    if (key !== "ohlc") {
-      const path = groupedKeysToURLPath[key];
-
-      (groupedKeysToURLPath as any as ResourceDatasets)[key] =
-        createResourceDataset<"date">({
-          scale: "date",
-          path,
-          setActiveResources,
-        });
+  for (const key in groupedKeysToURLPath) {
+    if ((key as Key) !== "ohlc") {
+      datasets[key as Exclude<Key, "ohlc">] = createResourceDataset<"date">({
+        scale: "date",
+        path: groupedKeysToURLPath[key as Key],
+        setActiveResources,
+      });
     }
   }
-
-  const resourceDatasets = groupedKeysToURLPath as any as ResourceDatasets;
 
   const price = createResourceDataset<"date", OHLC>({
     scale: "date",
@@ -37,10 +32,9 @@ export function createDateDatasets({
     setActiveResources,
   });
 
-  const datasets = {
-    price,
-    ...resourceDatasets,
-  };
+  Object.assign(datasets, { price });
 
-  return datasets;
+  return datasets as ResourceDatasets & {
+    price: ResourceDataset<"date", OHLC>;
+  };
 }
