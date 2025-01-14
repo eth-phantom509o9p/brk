@@ -39,9 +39,27 @@ impl From<Addressindex> for u64 {
     }
 }
 
-impl From<Slice> for Addressindex {
-    fn from(slice: Slice) -> Self {
-        Self(slice.read_u32())
+impl From<usize> for Addressindex {
+    fn from(value: usize) -> Self {
+        Self(value as u32)
+    }
+}
+impl From<Addressindex> for usize {
+    fn from(value: Addressindex) -> Self {
+        value.0 as usize
+    }
+}
+
+impl TryFrom<Slice> for Addressindex {
+    type Error = color_eyre::Report;
+    fn try_from(value: Slice) -> Result<Self, Self::Error> {
+        Self::try_from(&value[..])
+    }
+}
+impl TryFrom<&[u8]> for Addressindex {
+    type Error = color_eyre::Report;
+    fn try_from(value: &[u8]) -> Result<Self, Self::Error> {
+        Ok(Self::from(value.read_be_u32()?))
     }
 }
 impl From<Addressindex> for Slice {
