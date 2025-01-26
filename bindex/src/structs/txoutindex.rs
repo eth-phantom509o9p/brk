@@ -1,4 +1,7 @@
-use std::ops::{Add, AddAssign};
+use std::{
+    ops::{Add, AddAssign},
+    u64,
+};
 
 use derive_deref::{Deref, DerefMut};
 use snkrj::{direct_repr, Storable, UnsizedStorable};
@@ -10,12 +13,18 @@ pub struct Txoutindex(u64);
 direct_repr!(Txoutindex);
 
 impl Txoutindex {
+    pub const MAX: Self = Self(u64::MAX);
+
     pub fn incremented(self) -> Self {
         Self(*self + 1)
     }
 
     pub fn decremented(self) -> Self {
         Self(*self - 1)
+    }
+
+    pub fn is_coinbase(self) -> bool {
+        self == Self::MAX
     }
 }
 
