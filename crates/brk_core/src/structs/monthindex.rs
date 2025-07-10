@@ -31,6 +31,12 @@ impl From<u16> for MonthIndex {
     }
 }
 
+impl From<MonthIndex> for u16 {
+    fn from(value: MonthIndex) -> Self {
+        value.0
+    }
+}
+
 impl From<usize> for MonthIndex {
     fn from(value: usize) -> Self {
         Self(value as u16)
