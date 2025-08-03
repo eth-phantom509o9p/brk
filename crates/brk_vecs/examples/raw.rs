@@ -12,8 +12,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let _ = fs::remove_dir_all("raw");
 
     let version = Version::TWO;
-    // let format = Format::Raw;
-    //
+
     let file = Arc::new(File::open(Path::new("raw"))?);
 
     {
