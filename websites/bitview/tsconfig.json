@@ -9,5 +9,5 @@
     "lib": ["DOM", "DOM.Iterable", "ESNext", "WebWorker"],
     "skipLibCheck": true
   },
-  "exclude": ["assets", "packages", "ignore"]
+  "exclude": ["assets", "scripts/packages", "scripts/bridge"]
 }
